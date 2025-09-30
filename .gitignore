@@ -1,0 +1,19 @@
+# Dependencias de Node.js
+api_nodejs/node_modules/
+api_nodejs/.env
+
+# Archivos de log de Node.js
+api_nodejs/npm-debug.log*
+api_nodejs/yarn-debug.log*
+api_nodejs/yarn-error.log*
+
+# Entorno virtual de Python
+servicio_python/.venv/
+servicio_python/__pycache__/
+
+# Archivos de entorno de Python
+servicio_python/.env
+
+# Archivos de sistema operativo
+.DS_Store
+Thumbs.db

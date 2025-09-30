@@ -1,0 +1,228 @@
+{
+	"info": {
+		"_postman_id": "4f5707fd-e68f-4ca0-8830-c68f930a115f",
+		"name": "payment_sistem_test",
+		"description": "Descripción de la Colección de Postman: `payment_sistem_test`\n\nEsta colección de Postman contiene un conjunto de peticiones preconfiguradas para probar la API del **Sistema de Pagos**. Permite verificar todas las operaciones básicas sobre los recursos principales: **Usuarios**, **Tarjetas** y **Pagos**.\n\n### Cómo Usar\n\nPara probar el flujo completo, se recomienda seguir el siguiente orden:\n\n1. Ejecutar la petición **\"Crear usuario\"** para obtener un `userId`.\n    \n2. Usar el `userId` obtenido en el cuerpo de la petición **\"Crear Tarjeta\"** para registrar una tarjeta y obtener un `cardId`.\n    \n3. Utilizar tanto el `userId` como el `cardId` en la petición **\"Crear Pago\"** para procesar una transacción.\n    \n\n---\n\n### Desglose de Peticiones\n\n#### 👤 Usuarios (`/api/users`)\n\n- **`Crear usuario`**\n    \n    - **Petición:** `POST /api/users/`\n        \n    - **Descripción:** Registra un nuevo usuario en la base de datos.\n        \n    - **Cuerpo (Body):** Se debe proporcionar un objeto JSON con las claves `nombre` y `email`.\n        \n- **`Obtener lista de usuarios`**\n    \n    - **Petición:** `GET /api/users/`\n        \n    - **Descripción:** Devuelve una lista con todos los usuarios registrados en el sistema.\n        \n\n#### 💳 Tarjetas (`/api/cards`)\n\n- **`Crear Tarjeta`**\n    \n    - **Petición:** `POST /api/cards/`\n        \n    - **Descripción:** Registra una nueva tarjeta y la asocia a un usuario existente.\n        \n    - **Cuerpo (Body):** Requiere un objeto JSON con `userId`, `cardNum` (número de tarjeta), `expDate` (fecha de expiración) y `cvv`.\n        \n- **`Obtener lista de tarjetas`**\n    \n    - **Petición:** `GET /api/cards/`\n        \n    - **Descripción:** Devuelve una lista de todas las tarjetas registradas de todos los usuarios.\n        \n- **`Obtener lista de tarjetas de un usuario especifico`**\n    \n    - **Petición:** `GET /api/cards?userId=1`\n        \n    - **Descripción:** Devuelve una lista con todas las tarjetas pertenecientes a un usuario en específico.\n        \n\n#### 💰 Pagos (`/api/payments`)\n\n- **`Crear Pago`**\n    \n    - **Petición:** `POST /api/payments/`\n        \n    - **Descripción:** Inicia el proceso de un nuevo pago, asociándolo a un usuario y una tarjeta.\n        \n    - **Cuerpo (Body):** Requiere un objeto JSON con `userId`, `cardId` y `monto`.\n        \n- **`Obtener lista de pagos por usuario`**\n    \n    - **Petición:** `GET /api/payments?userId=1`\n        \n    - **Descripción:** Devuelve una lista con todos los pagos realizados por un usuario en específico.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "28220603"
+	},
+	"item": [
+		{
+			"name": "Crear usuario",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nombre\": \"Lazaro Hernandez\",\r\n  \"email\": \"lazaro.hernandez@example.com\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/users/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener lista de usuarios",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/users/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"users",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Tarjeta",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"userId\": \"3\",\r\n  \"cardNum\": \"4242424242424242\",\r\n  \"expDate\": \"12/26\",\r\n  \"cvv\": \"234\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/cards/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"cards",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener lista de tarjetas",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"userId\": \"3\",\r\n  \"cardId\": \"4343434343434343\",\r\n  \"expDate\": \"12/26\",\r\n  \"cvv\": \"234\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/cards/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"cards",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener lista de tarjetas de un usuario especifico",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"userId\": \"3\",\r\n  \"cardId\": \"4343434343434343\",\r\n  \"expDate\": \"12/26\",\r\n  \"cvv\": \"234\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/cards?userId=3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"cards"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Pago",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\": \"3\",\r\n    \"cardId\": \"2\",\r\n    \"monto\": \"438.74\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/payments/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"payments",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener lista de pagos por usuario",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\": \"3\",\r\n    \"cardId\": \"2\",\r\n    \"monto\": \"438.74\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/payments?userId=3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"payments"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
